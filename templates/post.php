@@ -11,7 +11,7 @@
 <div class="news">
 <h3>
 <?= htmlspecialchars($post['title']) ?>
-<em>le <?= $post['french_creation_date'] ?> </em>
+<em>le <?= $post['formatted_creation_date'] ?> </em>
 </h3>
 <p>
 <?= nl2br(htmlspecialchars($post['content'])) ?>
@@ -22,7 +22,7 @@
 foreach ($comments as $comment) {
 ?>
 <p><strong><?= htmlspecialchars($comment['author']) ?> </strong>
-le <?= $comment['french_creation_date'] ?> </p>
+le <?= $comment['formatted_creation_date'] ?> </p>
 <p><?= nl2br(htmlspecialchars($comment['comment'])) ?> </p>
 <?php
 }

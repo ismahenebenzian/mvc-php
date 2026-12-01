@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="utf-8" />
     <title>Le blog de l'AVBN</title>
@@ -19,9 +20,12 @@
             <p>
                 <?= nl2br(htmlspecialchars($post['content'])); ?>
                 <br />
-                <em><a href="post.php">Commentaires</a></em>
+                <em>
+                    <a href="post.php?id=<?= urlencode($post['identifier']) ?>">Commentaires</a>
+                </em>
             </p>
         </div>
     <?php } ?>
 </body>
+
 </html>
