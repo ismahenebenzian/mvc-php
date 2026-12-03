@@ -22,9 +22,7 @@ foreach ($posts as $post) {
             <?= nl2br(htmlspecialchars($post['content'])); ?>
             <br />
             <em>
-                <a href="post.php?id=<?= urlencode($post['identifier']) ?>">
-                    Commentaires
-                </a>
+                <a href="index.php?action=post&id=<?= urlencode($post['identifier']) ?>">
             </em>
         </p>
     </div>
