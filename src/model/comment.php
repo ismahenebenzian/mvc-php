@@ -7,9 +7,7 @@ function getComments(string $post)
     $statement = $database->prepare(
         "SELECT id, author, comment,
         DATE_FORMAT(comment_date, '%d/%m/%Y à %Hh%imin%ss')
-        AS french_creation_date
-        FROM comments
-        WHERE post_id = ?
+        AS french_creation_date FROM comments WHERE post_id = ?
         ORDER BY comment_date DESC"
     );
 
@@ -18,6 +16,7 @@ function getComments(string $post)
     $comments = [];
 
     while (($row = $statement->fetch())) {
+
         $comment = [
             'author' => $row['author'],
             'french_creation_date' => $row['french_creation_date'],
@@ -39,22 +38,25 @@ function createComment(string $post, string $author, string $comment)
         VALUES(?, ?, ?, NOW())'
     );
 
-    $affectedLines = $statement->execute([
-        $post,
-        $author,
-        $comment
-    ]);
+    $affectedLines = $statement->execute([$post, $author, $comment]);
 
     return ($affectedLines > 0);
 }
 
 function commentDbConnect()
 {
-    $database = new PDO(
-        'mysql:host=127.0.0.1;port=3307;dbname=blog;charset=utf8',
-        'root',
-        ''
-    );
+    try {
 
-    return $database;
+        $database = new PDO(
+            'mysql:host=127.0.0.1;port=3307;dbname=blog;charset=utf8',
+            'root',
+            ''
+        );
+
+        return $database;
+
+    } catch (Exception $e) {
+
+        die('Erreur : ' . $e->getMessage());
+    }
 }
