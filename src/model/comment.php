@@ -1,26 +1,28 @@
 <?php
 
-class Comment
-{
-    public $author;
-    public $frenchCreationDate;
-    public $comment;
-}
-
-function getComments(string $post): array
+function getComments(string $post)
 {
     $database = commentDbConnect();
+
     $statement = $database->prepare(
-        "SELECT id, author, comment, DATE_FORMAT(comment_date, '%d/%m/%Y à %Hh%imin%ss') AS french_creation_date FROM comments WHERE post_id = ? ORDER BY comment_date DESC"
+        "SELECT id, author, comment,
+        DATE_FORMAT(comment_date, '%d/%m/%Y à %Hh%imin%ss')
+        AS french_creation_date
+        FROM comments
+        WHERE post_id = ?
+        ORDER BY comment_date DESC"
     );
+
     $statement->execute([$post]);
 
     $comments = [];
+
     while (($row = $statement->fetch())) {
-        $comment = new Comment();
-        $comment->author = $row['author'];
-        $comment->frenchCreationDate = $row['french_creation_date'];
-        $comment->comment = $row['comment'];
+        $comment = [
+            'author' => $row['author'],
+            'french_creation_date' => $row['french_creation_date'],
+            'comment' => $row['comment'],
+        ];
 
         $comments[] = $comment;
     }
@@ -31,17 +33,28 @@ function getComments(string $post): array
 function createComment(string $post, string $author, string $comment)
 {
     $database = commentDbConnect();
+
     $statement = $database->prepare(
-        'INSERT INTO comments(post_id, author, comment, comment_date) VALUES(?, ?, ?, NOW())'
+        'INSERT INTO comments(post_id, author, comment, comment_date)
+        VALUES(?, ?, ?, NOW())'
     );
-    $affectedLines = $statement->execute([$post, $author, $comment]);
+
+    $affectedLines = $statement->execute([
+        $post,
+        $author,
+        $comment
+    ]);
 
     return ($affectedLines > 0);
 }
 
 function commentDbConnect()
 {
-    $database = new PDO('mysql:host=localhost;dbname=blog;charset=utf8', 'root', 'root');
+    $database = new PDO(
+        'mysql:host=127.0.0.1;port=3307;dbname=blog;charset=utf8',
+        'root',
+        ''
+    );
 
     return $database;
 }
