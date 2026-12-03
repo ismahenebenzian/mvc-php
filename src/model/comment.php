@@ -45,18 +45,11 @@ function createComment(string $post, string $author, string $comment)
 
 function commentDbConnect()
 {
-    try {
+    $database = new PDO(
+        'mysql:host=127.0.0.1;port=3307;dbname=blog;charset=utf8',
+        'root',
+        ''
+    );
 
-        $database = new PDO(
-            'mysql:host=127.0.0.1;port=3307;dbname=blog;charset=utf8',
-            'root',
-            ''
-        );
-
-        return $database;
-
-    } catch (Exception $e) {
-
-        die('Erreur : ' . $e->getMessage());
-    }
+    return $database;
 }

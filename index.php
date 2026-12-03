@@ -4,44 +4,49 @@ require_once('src/controllers/add_comment.php');
 require_once('src/controllers/homepage.php');
 require_once('src/controllers/post.php');
 
-if (isset($_GET['action']) && $_GET['action'] !== '') {
+try {
 
-    if ($_GET['action'] === 'post') {
+    if (isset($_GET['action']) && $_GET['action'] !== '') {
 
-        if (isset($_GET['id']) && $_GET['id'] > 0) {
+        if ($_GET['action'] === 'post') {
 
-            $identifier = $_GET['id'];
+            if (isset($_GET['id']) && $_GET['id'] > 0) {
 
-            post($identifier);
+                $identifier = $_GET['id'];
+
+                post($identifier);
+
+            } else {
+
+                throw new Exception('Aucun identifiant de billet envoyé');
+            }
+
+        } elseif ($_GET['action'] === 'addComment') {
+
+            if (isset($_GET['id']) && $_GET['id'] > 0) {
+
+                $identifier = $_GET['id'];
+
+                addComment($identifier, $_POST);
+
+            } else {
+
+                throw new Exception('Aucun identifiant de billet envoyé');
+            }
 
         } else {
 
-            echo 'Erreur : aucun identifiant de billet envoyé';
-
-            die;
-        }
-
-    } elseif ($_GET['action'] === 'addComment') {
-
-        if (isset($_GET['id']) && $_GET['id'] > 0) {
-
-            $identifier = $_GET['id'];
-
-            addComment($identifier, $_POST);
-
-        } else {
-
-            echo 'Erreur : aucun identifiant de billet envoyé';
-
-            die;
+            throw new Exception("La page que vous recherchez n'existe pas.");
         }
 
     } else {
 
-        echo "Erreur 404 : la page que vous recherchez n'existe pas.";
+        homepage();
     }
 
-} else {
+} catch (Exception $e) {
 
-    homepage();
+    $errorMessage = $e->getMessage();
+
+    require('templates/error.php');
 }
