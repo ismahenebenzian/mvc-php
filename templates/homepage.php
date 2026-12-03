@@ -6,8 +6,6 @@ $title = "Le blog de l'AVBN";
 
 <?php ob_start(); ?>
 
-<?php ob_start(); ?>
-
 <h1>Le super blog de l'AVBN !</h1>
 <p>Derniers billets du blog :</p>
 
@@ -24,7 +22,7 @@ foreach ($posts as $post) {
             <?= nl2br(htmlspecialchars($post['content'])); ?>
             <br />
             <em>
-                <a href="index.php?action=post&id=<?= urlencode($post['identifier']) ?>">
+                <a href="post.php?id=<?= urlencode($post['identifier']) ?>">
                     Commentaires
                 </a>
             </em>

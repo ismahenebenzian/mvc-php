@@ -2,11 +2,8 @@
 /** @var array $post */
 /** @var array $comments */
 
-$title = htmlspecialchars($post['title']);
+$title = "Le blog de l'AVBN";
 ?>
-
-<?php ob_start(); ?>
-<?php $title = htmlspecialchars($post['title']); ?>
 
 <?php ob_start(); ?>
 
@@ -28,25 +25,6 @@ $title = htmlspecialchars($post['title']);
 </div>
 
 <h2>Commentaires</h2>
-
-<form action="index.php?action=addComment&id=<?= $post['identifier'] ?>"
-      method="post">
-
-    <div>
-        <label for="author">Auteur</label><br />
-        <input type="text" id="author" name="author" />
-    </div>
-
-    <div>
-        <label for="comment">Commentaire</label><br />
-        <textarea id="comment" name="comment"></textarea>
-    </div>
-
-    <div>
-        <input type="submit" />
-    </div>
-
-</form>
 
 <?php
 foreach ($comments as $comment) {
